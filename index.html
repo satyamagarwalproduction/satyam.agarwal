@@ -474,11 +474,26 @@
   if(seen) return;
   pop.classList.add('show');
   var btn=document.getElementById('spOk');
+
   function close(){
     pop.classList.remove('show');
     try{ sessionStorage.setItem('soundPopSeen','1'); }catch(e){}
   }
-  btn.addEventListener('click',close);
+
+  function startMusic(){
+    var mb=document.getElementById('musicBtn');
+    var audio=document.getElementById('bgm');
+    if(mb && mb.getAttribute('aria-pressed')!=='true'){
+      mb.click();                       // uses your site's own music button
+    }
+    setTimeout(function(){              // backup if the button didn't start it
+      if(audio && audio.paused){
+        var p=audio.play(); if(p&&p.catch) p.catch(function(){});
+      }
+    },300);
+  }
+
+  btn.addEventListener('click',function(){ close(); startMusic(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
   btn.focus();
 })();
